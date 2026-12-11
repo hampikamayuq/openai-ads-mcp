@@ -13,15 +13,12 @@ from typing import Any, Optional
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+from http_auth import build_mcp_kwargs, run_with_token
+
 API_BASE = "https://api.ads.openai.com/v1"
 API_KEY = os.environ.get("OPENAI_ADS_API_KEY", "")
 
-mcp = FastMCP(
-    "openai-ads",
-    stateless_http=True,
-    host="0.0.0.0",
-    port=int(os.environ.get("PORT", 8000)),
-)
+mcp = FastMCP("openai-ads", **build_mcp_kwargs())
 
 
 # ---------------------------------------------------------------- infra
@@ -741,4 +738,4 @@ def ads_requisicao_raw(
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    run_with_token(mcp)
